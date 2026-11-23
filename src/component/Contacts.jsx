@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { v4 } from "uuid";
+import Modal from "./Modal";
 import SearchBar from "./SearchBar";
 import ContactsList from "./ContactsList";
 import inputs from "../constants/inputs";
 import styles from "./Contacts.module.css";
 
 function Contacts() {
+  const [pendingDelete, setPendingDelete] = useState(null);
   const [selectedIds, setSelectIds] = useState([]);
   const [edit, setEdit] = useState(null);
   const [search, setSearch] = useState("");
@@ -34,7 +36,7 @@ function Contacts() {
   const addHandler = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^\+?(?:[0-9\-().\/]\s?){6,15}[0-9]$/;
-    
+
     if (
       !contact.name.trim() ||
       !contact.lastName.trim() ||
@@ -72,7 +74,7 @@ function Contacts() {
     });
   };
 
-  const deleteHandler = (id) => {
+  const removeContact = (id) => {
     setContacts(contacts.filter((contact) => contact.id !== id));
     setSelectIds(selectedIds.filter((item) => item !== id));
     if (id === edit) {
@@ -80,21 +82,34 @@ function Contacts() {
       setContact({ id: "", name: "", lastName: "", email: "", phone: "" });
     }
   };
+  const deleteHandler = (id) => {
+    setPendingDelete({ type: "single", id });
+  };
 
+  const removeSelected = () => {
+    const newContacts = contacts.filter(
+      (contact) => !selectedIds.includes(contact.id),
+    );
+    setContacts(newContacts);
+    setSelectIds([]);
+  };
+  const confirmDelete = () => {
+    if (pendingDelete.type === "single") {
+      removeContact(pendingDelete.id);
+    } else if (pendingDelete.type === "selected") {
+      removeSelected();
+    }
+    setPendingDelete(null);
+  };
+  const deleteSelectHandler = () => {
+    setPendingDelete({ type: "selected" });
+  };
   const toggleHandler = (id) => {
     if (selectedIds.includes(id)) {
       setSelectIds(selectedIds.filter((item) => item !== id));
     } else {
       setSelectIds([...selectedIds, id]);
     }
-  };
-
-  const deleteSelectHandler = () => {
-    const newContacts = contacts.filter(
-      (contact) => !selectedIds.includes(contact.id),
-    );
-    setContacts(newContacts);
-    setSelectIds([]);
   };
 
   const editHandler = (id) => {
@@ -137,6 +152,17 @@ function Contacts() {
         <button className={styles.deletebutton} onClick={deleteSelectHandler}>
           Delete Selected
         </button>
+      )}
+      {pendingDelete && (
+        <Modal
+          message={
+            pendingDelete.type === "single"
+              ? "Are you sure you want to delete?"
+              : "Are you sure you want to delete the selected contacts?"
+          }
+          onConfirm={confirmDelete}
+          onCancel={() => setPendingDelete(null)}
+        />
       )}
     </div>
   );
