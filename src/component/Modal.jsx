@@ -1,7 +1,7 @@
 
 import styles from "./Modal.module.css";
 
-function Modal(message, onConfirm,onCancel) {
+function Modal({ message, onConfirm, onCancel }) {
   return (
     <div className={styles.overlay} onClick={onCancel}>
           <div className={styles.modal} onClick={(e)=> e.stopPropagation()}>

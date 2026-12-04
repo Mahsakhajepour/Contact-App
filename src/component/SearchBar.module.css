@@ -1,4 +1,7 @@
 .search{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     width: 100%;
     max-width: 500px;
     padding: 20px;
@@ -8,11 +11,23 @@
 }
 
 .search input{
-    width: 100%;
+    min-width: 0;
     height: 40px;
     padding: 10px;
     border: 2px solid #eaeaea;
     border-radius: 10px;
     color: #304ffe;
+    flex: 1;
     font-size: 1rem;
+}
+
+.search button{
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    cursor: pointer;
+    background-color: transparent;
+    border: 2px solid #304ffe;
+    border-radius: 10px;
+    font-size: 1.1rem;
 }

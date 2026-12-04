@@ -9,5 +9,31 @@
 }
 
 .modal{
-    background-color: ;
+    background-color: #817f7f ;
+    padding: 24px;
+    border-radius: 12px;
+    min-width: 280px;
+    text-align: center;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+.confirm{
+    background-color: #e53935;
+    color: #1a1717;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cancel{
+    background-color: #242222;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
 }
