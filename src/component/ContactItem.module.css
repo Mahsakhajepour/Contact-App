@@ -7,11 +7,15 @@
     padding: 10px 10px;
     margin: 15px;
     border-radius: 10px;
+    gap: 8px;
 }
 
 .item p{
     flex-basis: 0;
     flex-grow: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .item span{
@@ -29,6 +33,7 @@
     width: 35px;
     height: 35px;
     font-size: 1.5rem;
+    flex-shrink: 0;
     background-color: #fff;
     color: black;
     border: none;
@@ -39,4 +44,22 @@
 
 .item button:hover{
     font-size: 1.9rem;
+}
+
+@media (max-width:985px){
+    .item{
+        padding: 8px;
+        margin: 10px 0;
+    }
+    .item span{
+        width: 30px;
+        height: 30px;
+        margin-right: 5px;
+        font-size: 1rem;
+    }
+    .item button{
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+    }
 }

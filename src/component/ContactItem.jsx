@@ -1,4 +1,6 @@
 import styles from "./ContactItem.module.css" 
+import { FiEdit, FiTrash2, FiMail, FiPhone } from "react-icons/fi";
+
 function ContactItem({
   data: { id, name, lastName, email, phone },
   deleteHandler,editHandler,toggleHandler,selectedIds,
@@ -6,19 +8,32 @@ function ContactItem({
  
   return (
     <li className={styles.item}>
-      <input type="checkbox" checked={selectedIds.includes(id)} onChange={() => toggleHandler(id)} />
+      <input
+        type="checkbox"
+        checked={selectedIds.includes(id)}
+        onChange={() => toggleHandler(id)}
+      />
       <p>
         {name} {lastName}
       </p>
       <p>
-        <span>📫</span> {email}
+        <span>
+          <FiMail />
+        </span>{" "}
+        {email}
       </p>
       <p>
-        <span>📞</span>
+        <span>
+          <FiPhone />
+        </span>
         {phone}
       </p>
-      <button onClick={()=>editHandler(id)}>✏</button>
-      <button onClick={()=>deleteHandler(id)}>🗑</button>
+      <button onClick={() => editHandler(id)}>
+        <FiEdit />
+      </button>
+      <button onClick={() => deleteHandler(id)}>
+        <FiTrash2 />
+      </button>
     </li>
   );
 }
