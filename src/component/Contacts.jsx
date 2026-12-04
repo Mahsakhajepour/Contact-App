@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { v4 } from "uuid";
 import Modal from "./Modal";
+import EditModal from "./EditModal";
 import SearchBar from "./SearchBar";
 import ContactsList from "./ContactsList";
 import inputs from "../constants/inputs";
 import styles from "./Contacts.module.css";
 
 function Contacts() {
+  const [showForm, setShowForm] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [selectedIds, setSelectIds] = useState([]);
   const [edit, setEdit] = useState(null);
@@ -15,6 +17,7 @@ function Contacts() {
     () => JSON.parse(localStorage.getItem("contacts")) || [],
   );
   const [alert, setAlert] = useState("");
+  const [message, setMessage] = useState("");
   const [contact, setContact] = useState({
     id: "",
     name: "",
@@ -24,8 +27,32 @@ function Contacts() {
   });
 
   useEffect(() => {
+    if (contacts.length) return;
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) => res.json())
+      .then((data) => {
+        const converted = data.map((user) => {
+          const parts = user.name.split(" ");
+          return {
+            id: String(user.id),
+            name: parts[0],
+            lastName: parts.slice(1).join(" "),
+            email: user.email,
+            phone: user.phone.split(" ")[0],
+          };
+        });
+        setContacts(converted);
+      });
+  }, []);
+
+  useEffect(() => {
     localStorage.setItem("contacts", JSON.stringify(contacts));
   }, [contacts]);
+
+  const showMessage = (text) => {
+    setMessage(text);
+    setTimeout(() => setMessage(""), 3000);
+  };
 
   const changeHandler = (e) => {
     const name = e.target.name;
@@ -60,9 +87,11 @@ function Contacts() {
         item.id === edit ? contact : item,
       );
       setContacts(newContacts);
+      showMessage("Contact updated successfully");
     } else {
       const newContact = { ...contact, id: v4() };
       setContacts((contacts) => [...contacts, newContact]);
+      showMessage("Contact added successfully");
     }
     setEdit(null);
     setContact({
@@ -72,9 +101,11 @@ function Contacts() {
       email: "",
       phone: "",
     });
+    setShowForm(false);
   };
 
   const removeContact = (id) => {
+    showMessage("Contact deleted");
     setContacts(contacts.filter((contact) => contact.id !== id));
     setSelectIds(selectedIds.filter((item) => item !== id));
     if (id === edit) {
@@ -82,17 +113,20 @@ function Contacts() {
       setContact({ id: "", name: "", lastName: "", email: "", phone: "" });
     }
   };
+
   const deleteHandler = (id) => {
     setPendingDelete({ type: "single", id });
   };
 
   const removeSelected = () => {
+    showMessage("Selected contacts deleted");
     const newContacts = contacts.filter(
       (contact) => !selectedIds.includes(contact.id),
     );
     setContacts(newContacts);
     setSelectIds([]);
   };
+
   const confirmDelete = () => {
     if (pendingDelete.type === "single") {
       removeContact(pendingDelete.id);
@@ -101,9 +135,19 @@ function Contacts() {
     }
     setPendingDelete(null);
   };
+
   const deleteSelectHandler = () => {
     setPendingDelete({ type: "selected" });
   };
+
+  const selectAllHandler = () => {
+    if (selectedIds.length === contacts.length) {
+      setSelectIds([]);
+    } else {
+      setSelectIds(contacts.map((contact) => contact.id));
+    }
+  };
+
   const toggleHandler = (id) => {
     if (selectedIds.includes(id)) {
       setSelectIds(selectedIds.filter((item) => item !== id));
@@ -126,21 +170,29 @@ function Contacts() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.form}>
-        {inputs.map((input, index) => (
-          <input
-            key={index}
-            type={input.type}
-            placeholder={input.placeholder}
-            name={input.name}
-            value={contact[input.name]}
-            onChange={changeHandler}
-          />
-        ))}
-        <button onClick={addHandler}>Add Contact</button>
-      </div>
+      {message && <div className={styles.toast}>{message}</div>}
+      <SearchBar
+        search={search}
+        setSearch={setSearch}
+        toggleForm={() => setShowForm(!showForm)}
+        selectAllHandler={selectAllHandler}
+      />
+      {showForm && (
+        <div className={styles.form}>
+          {inputs.map((input, index) => (
+            <input
+              key={index}
+              type={input.type}
+              placeholder={input.placeholder}
+              name={input.name}
+              value={contact[input.name]}
+              onChange={changeHandler}
+            />
+          ))}
+          <button onClick={addHandler}>Add Contact</button>
+        </div>
+      )}
       <div className={styles.alert}>{alert && <p>{alert}</p>}</div>
-      <SearchBar search={search} setSearch={setSearch} />
       <ContactsList
         contacts={filteredContacts}
         deleteHandler={deleteHandler}
@@ -162,6 +214,23 @@ function Contacts() {
           }
           onConfirm={confirmDelete}
           onCancel={() => setPendingDelete(null)}
+        />
+      )}
+      {edit && (
+        <EditModal
+          contact={contact}
+          changeHandler={changeHandler}
+          onSave={addHandler}
+          onCancel={() => {
+            setEdit(null);
+            setContact({
+              id: "",
+              name: "",
+              lastName: "",
+              email: "",
+              phone: "",
+            });
+          }}
         />
       )}
     </div>
