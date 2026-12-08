@@ -1,14 +1,14 @@
 import Layout from "./layout/Layout";
 import Contacts from "./component/Contacts";
+import { ContactsProvider } from "./context/ContactsContext";
 
 function App() {
- 
   return (
-    <div>
+    <ContactsProvider>
       <Layout>
         <Contacts />
       </Layout>
-    </div>
+    </ContactsProvider>
   );
 }
 
