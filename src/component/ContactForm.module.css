@@ -1,0 +1,46 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.boxed {
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  box-shadow: #304ffe25 0px 7px 29px 0px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  width: calc(90% + 20px);
+  margin: 10px 0;
+}
+
+.submit,
+.cancel {
+  flex: 1;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.submit {
+  background-color: #304ffe;
+}
+
+.cancel {
+  background-color: #242222;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
