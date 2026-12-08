@@ -8,7 +8,7 @@ function Modal({ message, onConfirm, onCancel }) {
               <p>{message}</p>
               <div className={styles.buttons}>
                   <button className={styles.confirm} onClick={onConfirm}> Confirm </button>
-                  <button className={styles.cancle} onClick={onCancel}> Cancle </button>
+                  <button className={styles.cancel} onClick={onCancel}> Cancle </button>
               </div>
       </div>
     </div>
