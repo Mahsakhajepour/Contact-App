@@ -1,11 +1,11 @@
-import styles from "./ContactItem.module.css" 
+import styles from "./ContactItem.module.css";
 import { FiEdit, FiTrash2, FiMail, FiPhone } from "react-icons/fi";
+import { useContacts } from "../context/ContactsContext";
 
-function ContactItem({
-  data: { id, name, lastName, email, phone },
-  deleteHandler,editHandler,toggleHandler,selectedIds,
-}) {
- 
+function ContactItem({ data: { id, name, lastName, email, phone } }) {
+  const { deleteHandler, editHandler, toggleHandler, selectedIds } =
+    useContacts();
+
   return (
     <li className={styles.item}>
       <input
