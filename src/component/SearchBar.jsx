@@ -1,5 +1,9 @@
 import styles from "./SearchBar.module.css";
-function SearchBar({ search, setSearch , toggleForm,selectAllHandler}) {
+import { useContacts } from "../context/ContactsContext";
+
+function SearchBar() {
+  const { search, setSearch, toggleForm, selectAllHandler } = useContacts();
+
   return (
     <div className={styles.search}>
       <input
