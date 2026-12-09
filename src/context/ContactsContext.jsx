@@ -19,11 +19,11 @@ export function ContactsProvider({ children }) {
   const [showForm, setShowForm] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [selectedIds, setSelectIds] = useState([]);
-  const [edit, setEdit] = useState(null); // خود مخاطبِ در حال ویرایش
+  const [edit, setEdit] = useState(null); 
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
 
-  // دریافت لیست از API
+ 
   useEffect(() => {
     fetch(API)
       .then((res) => {
@@ -44,7 +44,7 @@ export function ContactsProvider({ children }) {
     setTimeout(() => setMessage(""), 3000);
   };
 
-  // افزودن (خروجی true/false می‌ده تا فرم بدونه موفق بوده یا نه)
+
   const addContact = async (data) => {
     try {
       const res = await fetch(API, {
@@ -64,7 +64,7 @@ export function ContactsProvider({ children }) {
     }
   };
 
-  // ویرایش
+
   const updateContact = async (data) => {
     try {
       const updated = { ...edit, ...data };
